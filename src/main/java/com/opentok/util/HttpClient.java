@@ -1183,6 +1183,12 @@ public class HttpClient implements Closeable {
             ObjectNode headers = mainBody.putObject("headers");
             headersProperty.forEach(headers::put);
         }
+        if (properties.bidirectional() != null) {
+            mainBody.put("bidirectional", properties.bidirectional());
+        }
+        if (properties.subscriptionMode() != null) {
+            mainBody.put("subscriptionMode", properties.subscriptionMode().toString());
+        }
 
         String requestBody;
         try {

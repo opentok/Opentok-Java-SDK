@@ -20,6 +20,8 @@ public class AudioConnectorProperties {
 	private final URI uri;
 	private final Collection<String> streams;
 	private final Map<String, String> headers;
+	private final Boolean bidirectional;
+	private final SubscriptionMode subscriptionMode;
 
 	/**
 	 * The WebSocket URI to be used for the destination of the audio stream.
@@ -52,6 +54,29 @@ public class AudioConnectorProperties {
 	}
 
 	/**
+	 * Whether the websocket is bidirectional.
+	 *
+	 * @return {@code true} when bidirectional audio is enabled, {@code false} when disabled,
+	 * or {@code null} when the option was not specified.
+	 */
+	public Boolean bidirectional() {
+		return bidirectional;
+	}
+
+	/**
+	 * Controls which streams the websocket subscribes to. {@code selected} subscribes to the streams in the
+	 * request, {@code all} subscribes to every stream and ignores the streams collection, and {@code none}
+	 * subscribes to no streams. With {@code selected}, a missing or empty streams collection behaves like
+	 * {@code none}; {@code none} requires a bidirectional connection. If omitted, the API uses the legacy
+	 * streams behavior.
+	 *
+	 * @return The configured subscription mode, if specified.
+	 */
+	public SubscriptionMode subscriptionMode() {
+		return subscriptionMode;
+	}
+
+	/**
 	 * Returns the name of the JSON object for the connection request body.
 	 *
 	 * @return "websocket".
@@ -64,6 +89,8 @@ public class AudioConnectorProperties {
 		this.uri = Objects.requireNonNull(builder.uri);
 		this.streams = builder.streams.isEmpty() ? null : Collections.unmodifiableCollection(builder.streams);
 		this.headers = builder.headers.isEmpty() ? null : Collections.unmodifiableMap(builder.headers);
+		this.bidirectional = builder.bidirectional;
+		this.subscriptionMode = builder.subscriptionMode;
 	}
 
 	/**
@@ -73,6 +100,8 @@ public class AudioConnectorProperties {
 		private final URI uri;
 		private final Collection<String> streams = new ArrayList<>();
 		private final Map<String, String> headers = new HashMap<>();
+		private Boolean bidirectional;
+		private SubscriptionMode subscriptionMode;
 
 		/**
 		 * Constructor for the AudioConnectorProperties.Builder, using a URI to
@@ -167,6 +196,30 @@ public class AudioConnectorProperties {
 				throw new IllegalArgumentException("Property key cannot be blank");
 			}
 			headers.put(key, value);
+			return this;
+		}
+
+		/**
+		 * Sets whether audio can be sent from the WebSocket to the session.
+		 *
+		 * @param bidirectional Whether to enable bidirectional audio.
+		 *
+		 * @return This builder with the bidirectional audio setting.
+		 */
+		public Builder bidirectional(boolean bidirectional) {
+			this.bidirectional = bidirectional;
+			return this;
+		}
+
+		/**
+		 * Sets which streams are subscribed to by the WebSocket audio connection.
+		 *
+		 * @param subscriptionMode The subscription mode to use.
+		 *
+		 * @return This builder with the subscription mode setting.
+		 */
+		public Builder subscriptionMode(SubscriptionMode subscriptionMode) {
+			this.subscriptionMode = Objects.requireNonNull(subscriptionMode);
 			return this;
 		}
 
