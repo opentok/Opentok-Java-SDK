@@ -2682,7 +2682,7 @@ public class OpenTokTest {
         String uri = "ws://service.com/wsendpoint";
 
         stubFor(post(urlEqualTo(url))
-                .withRequestBody(equalToJson("{\"sessionId\":\""+sessionId+"\",\"token\":\""+apiSecret+"\",\"websocket\":{\"uri\":\"ws://service.com/wsendpoint\",\"streams\":[\"STREAMID1\",\"STREAMID2\"],\"headers\":{\"key1\":\"header1\",\"content-type\":\"audio/l16;rate=16000\"}}}"))
+                .withRequestBody(equalToJson("{\"sessionId\":\""+sessionId+"\",\"token\":\""+apiSecret+"\",\"websocket\":{\"uri\":\"ws://service.com/wsendpoint\",\"streams\":[\"STREAMID1\",\"STREAMID2\"],\"headers\":{\"key1\":\"header1\",\"content-type\":\"audio/l16;rate=16000\"},\"bidirectional\":true,\"subscriptionMode\":\"selected\"}}"))
                 .willReturn(aResponse()
                         .withBody("{\"id\": \""+callId+"\", \"connectionId\": \""+connectionId+"\"}")
                         .withStatus(200)
@@ -2692,6 +2692,8 @@ public class OpenTokTest {
                 .addHeader("content-type", "audio/l16;rate=16000")
                 .addHeader("key1", "header1")
                 .addStreams("STREAMID1", "STREAMID2")
+                .bidirectional(true)
+                .subscriptionMode(SubscriptionMode.SELECTED)
                 .build();
 
         AudioConnector connectResponse = sdk.connectAudioStream(sessionId, apiSecret, connectProperties);
@@ -2722,6 +2724,8 @@ public class OpenTokTest {
 
         assertTrue(connectProperties.streams() == null || connectProperties.streams().isEmpty());
         assertTrue(connectProperties.headers() == null || connectProperties.headers().isEmpty());
+        assertNull(connectProperties.bidirectional());
+        assertNull(connectProperties.subscriptionMode());
 
         AudioConnector connectResponse = sdk.connectAudioStream(sessionId, apiSecret, connectProperties);
 
@@ -2791,6 +2795,8 @@ public class OpenTokTest {
         assertTrue(cp1.streams() == null || cp1.streams().isEmpty());
         assertNotNull(cp1.uri());
         assertNotNull(cp1.type());
+        assertNull(cp1.bidirectional());
+        assertNull(cp1.subscriptionMode());
 
         AudioConnectorProperties cp2 = new AudioConnectorProperties.Builder(uriStr)
             .addStreams(new HashSet<>())
@@ -2798,7 +2804,12 @@ public class OpenTokTest {
             .addStream("STREAMID")
             .addStreams(new LinkedList<>())
             .addHeader("k1", "v1")
+            .bidirectional(true)
+            .subscriptionMode(SubscriptionMode.ALL)
             .build();
+
+        assertTrue(cp2.bidirectional());
+        assertEquals(SubscriptionMode.ALL, cp2.subscriptionMode());
 
         assertThrows(UnsupportedOperationException.class, () -> cp2.headers().put("k2", "v2"));
         assertThrows(UnsupportedOperationException.class, () -> cp2.headers().clear());
@@ -2811,6 +2822,13 @@ public class OpenTokTest {
         assertThrows(IllegalArgumentException.class, () ->
                 new AudioConnectorProperties.Builder(uriStr).addStream(" ").build()
         );
+    }
+
+    @Test
+    public void testSubscriptionModeValues() {
+        assertEquals("selected", SubscriptionMode.SELECTED.toString());
+        assertEquals("all", SubscriptionMode.ALL.toString());
+        assertEquals("none", SubscriptionMode.NONE.toString());
     }
 
     @Test
