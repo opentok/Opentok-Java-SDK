@@ -1,0 +1,45 @@
+src/main/java/com/opentok/AudioConnectorProperties.java
+  s_58a4549f314578::t_d7dcd1bc3bfbef 69,71
+  s_58a4549f314578::t_4bd14cdbc26b91 211-212,214-216,219-222,224
+  s_58a4549f314578::t_9cec67ad4ad5b1 213,217-218
+  s_58a4549f314578::t_08f98e9dc8a491 24
+  s_58a4549f314578::t_66d357cbb1b071 56,67-68,70,72-75,77,92
+  s_58a4549f314578::t_2e14dc2414bb32 58-66
+  s_58a4549f314578::t_9b3fe4e4d667e4 202-210
+  s_58a4549f314578::t_09acc2d6b8f101 23
+  s_58a4549f314578::t_4abf7a4477e174 57
+  s_58a4549f314578::t_1e5c7d357f0139 76
+  s_58a4549f314578::t_905286370bdc68 78
+  s_58a4549f314578::t_24db24af8cbb50 93
+  s_58a4549f314578::t_7820ca37000131 223
+  s_58a4549f314578::t_7999477d6578d2 225
+src/test/java/com/opentok/OpenTokTest.java
+  s_58a4549f314578::t_d491121e296d03 2798-2799,2807-2808,2811-2812
+  s_58a4549f314578::t_9ae58a59b6db32 2727-2728
+  s_58a4549f314578::t_62ccffe4155939 2685,2695-2696
+  s_58a4549f314578::t_3a611cea2f6677 2828-2833
+  s_58a4549f314578::t_dbf605f04cb06d 2813
+  s_58a4549f314578::t_26b1f431e4d732 2827
+src/main/java/com/opentok/util/HttpClient.java
+  s_58a4549f314578::t_473dfce39216a8 1186-1188
+  s_58a4549f314578::t_345e900dd6a082 1189,1191
+  s_58a4549f314578::t_ba199f87a91aa0 1190
+src/main/java/com/opentok/SubscriptionMode.java
+  s_58a4549f314578::t_913d21c09391da 1-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.16",
+  "base_commit_sha": "eb76504cbf576aff3654f58cea3d1dc62f2b5ac7",
+  "prompts": {},
+  "sessions": {
+    "s_58a4549f314578": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_e7c3b8d3-38b0-4caa-ab4d-d9c9f9d520a6",
+        "model": "auto"
+      },
+      "human_author": "Toni Padilla <toni.padilla@vonage.com>"
+    }
+  }
+}
